@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore as plantas, o lazer e a localização do BEST Barra Funda em um tour interativo com imagens do book da Econ.">
+  <meta name="theme-color" content="#251d18">
+  <title>BEST Barra Funda | Tour interativo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="immersive.css">
+  <script defer src="config.js"></script>
+  <script defer src="tour.js"></script>
+  <script defer src="immersive.js"></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#inicio" aria-label="BEST Barra Funda, início">BEST<span>.</span><small>BARRA FUNDA</small></a>
+      <nav aria-label="Seções do tour">
+        <a href="#plantas">Plantas</a><a href="#lazer">Lazer</a><a href="#localizacao">Localização</a>
+      </nav>
+      <a class="top-contact" href="#contato">Contato <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="principal">
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Tour interativo · São Paulo</p>
+          <h1 id="titulo">BEST<br><em>Barra Funda</em></h1>
+          <p class="intro">Apartamentos de 2 dormitórios com terraço na Rua do Bosque.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#tour">Iniciar tour <span aria-hidden="true">↗</span></a>
+            <a class="text-button" href="#plantas">Explorar as plantas <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure class="facade">
+          <img src="assets/fachada.webp" alt="Perspectiva ilustrada da fachada do BEST Barra Funda" fetchpriority="high" width="607" height="1219">
+          <figcaption>Perspectiva ilustrada da fachada · Econ</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section wrap" id="plantas" aria-labelledby="titulo-plantas">
+      <div class="section-head">
+        <div><p class="eyebrow">Apartamentos</p><h2 id="titulo-plantas">Encontre sua planta</h2></div>
+        <p>Escolha uma tipologia e toque nos marcadores para explorar os ambientes.</p>
+      </div>
+      <div class="plan-picker" role="group" aria-label="Tipologia do apartamento">
+        <button type="button" data-plan="a" aria-pressed="true"><span>Tipo A</span><strong>42,17 m²</strong></button>
+        <button type="button" data-plan="b" aria-pressed="false"><span>Tipo B</span><strong>37,38 m²</strong></button>
+        <button type="button" data-plan="c" aria-pressed="false"><span>Tipo C</span><strong>37,30 m²</strong></button>
+      </div>
+      <div class="plan-layout">
+        <div class="canvas">
+          <div class="plan-art" id="plan-art"><img id="plan-image" src="assets/planta-a.webp" alt="Planta ilustrada tipo A, 42,17 m²"></div>
+          <p id="plan-selection" aria-hidden="true">1 · Sala</p>
+          <button class="text-button" type="button" id="expand-plan">Ampliar planta <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="plan-detail">
+          <div id="plan-summary" aria-live="polite">
+            <p class="eyebrow" id="plan-ref">Tipo A · Ponta</p>
+            <h3 id="plan-area">42,17 m²</h3>
+            <p id="plan-unit">2 dormitórios com terraço · Torre A, final 01</p>
+          </div>
+          <div id="room-list" role="group" aria-label="Ambientes da planta"></div>
+          <div class="room-info" aria-live="polite"><h4 id="room-title">Sala</h4><p id="room-description"></p></div>
+          <a class="text-button" href="#contato">Tenho interesse nesta planta <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p class="caption">Plantas ilustrativas com sugestões de decoração. Consulte o memorial descritivo para os itens de entrega.</p>
+      <noscript><p>Ative o JavaScript para explorar os cômodos. <a href="assets/planta-b.webp">Ver planta B</a> · <a href="assets/planta-c.webp">Ver planta C</a>.</p></noscript>
+    </section>
+    <section class="leisure section" id="lazer" aria-labelledby="titulo-lazer">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Condomínio</p><h2 id="titulo-lazer">Lazer e convivência</h2></div></div>
+        <div class="gallery">
+          <figure class="gallery-figure" id="gallery-figure">
+            <img id="gallery-image" src="assets/piscina.webp" alt="Perspectiva ilustrada das piscinas e do solário" loading="lazy" width="1450" height="790">
+            <figcaption>Perspectiva ilustrada · Econ</figcaption>
+          </figure>
+          <div class="gallery-panel">
+            <div aria-live="polite" aria-atomic="true">
+              <p class="eyebrow" id="gallery-count">01 / 13</p>
+              <h3 id="gallery-title">Piscinas e solário</h3>
+              <p id="gallery-description">Piscina adulta com deck molhado e piscina infantil.</p>
+            </div>
+            <label for="gallery-select">Escolher ambiente</label>
+            <select id="gallery-select"></select>
+            <div class="gallery-controls">
+              <button type="button" id="gallery-prev" aria-label="Ambiente anterior">←</button>
+              <button type="button" id="gallery-next" aria-label="Próximo ambiente">→</button>
+              <button type="button" class="text-button" id="expand-gallery">Ampliar <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </div>
+        <details class="implant">
+          <summary>Ver implantação do condomínio</summary>
+          <figure><img src="assets/implantacao.webp" alt="Implantação ilustrada do térreo e do pavimento de lazer" loading="lazy" width="1500" height="619"><figcaption>Implantação ilustrada · Econ</figcaption></figure>
+          <button class="text-button" id="expand-site" type="button">Ampliar implantação <span aria-hidden="true">↗</span></button>
+        </details>
+      </div>
+    </section>
+    <section class="section wrap" id="localizacao" aria-labelledby="titulo-localizacao">
+      <div class="section-head"><div><p class="eyebrow">Localização</p><h2 id="titulo-localizacao">Na Barra Funda</h2></div></div>
+      <div class="location-grid">
+        <figure><img src="assets/regiao.webp" alt="Vista aérea da região com pontos de referência sinalizados no book da Econ" loading="lazy" width="1500" height="1059"><figcaption>Vista aérea da região · Econ</figcaption></figure>
+        <div class="location-copy">
+          <h3>Rua do Bosque, 776</h3>
+          <p>Barra Funda · São Paulo, SP</p>
+          <ul><li>Estação Palmeiras–Barra Funda</li><li>Memorial da América Latina</li><li>Parque da Água Branca</li><li>Shopping West Plaza</li></ul>
+          <a class="button outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20do%20Bosque%2C%20776%2C%20Barra%20Funda%2C%20S%C3%A3o%20Paulo" target="_blank" rel="noopener noreferrer">Traçar rota <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contato" aria-labelledby="titulo-contato">
+      <div class="wrap contact-inner">
+        <div><p class="eyebrow">Atendimento</p><h2 id="titulo-contato">Quer saber mais?</h2><p id="contact-copy">Consulte as informações atualizadas com a Econ.</p></div>
+        <a class="button primary" id="contact-link" href="https://econconstrutora.com.br/imovel/zona-oeste/best-barra-funda" target="_blank" rel="noopener noreferrer"><span id="contact-label">Consultar na Econ</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <strong>BEST Barra Funda</strong>
+    <p>Imagens e plantas ilustrativas do book da Econ, edição de setembro de 2026. Material informativo sujeito a alterações. Consulte a incorporadora sobre a versão vigente do projeto e as condições comerciais.</p>
+    <a href="#inicio">Voltar ao início ↑</a>
+  </footer>
+  <dialog id="tour" class="immersive" aria-labelledby="experience-title">
+    <div class="experience">
+      <div class="experience-top">
+        <h2 id="experience-title">BEST<span>.</span> <small>Barra Funda</small></h2>
+        <nav class="experience-tabs" aria-label="Cenas do tour">
+          <button type="button" data-scene="fachada" aria-pressed="true">Fachada</button>
+          <button type="button" data-scene="planta" aria-pressed="false">Plantas</button>
+          <button type="button" data-scene="lazer" aria-pressed="false">Lazer</button>
+          <button type="button" data-scene="bairro" aria-pressed="false">Bairro</button>
+        </nav>
+        <button id="experience-close" class="experience-icon" type="button" aria-label="Sair do tour">×</button>
+      </div>
+      <div class="experience-body" id="experience-body">
+        <section class="experience-scene" id="experience-facade" aria-labelledby="experience-intro">
+          <img class="experience-backdrop" src="assets/fachada.webp" alt="">
+          <img class="experience-facade-img" src="assets/fachada.webp" alt="Perspectiva ilustrada da fachada do BEST Barra Funda">
+          <div class="experience-intro">
+            <p class="eyebrow">Tour interativo · Econ</p>
+            <h3 id="experience-intro">BEST Barra Funda</h3>
+            <p>2 dormitórios com terraço na Rua do Bosque.</p>
+            <button class="button primary" type="button" id="experience-enter">Entrar no apartamento <span aria-hidden="true">→</span></button>
+            <button class="text-button" type="button" id="experience-pool">Ir para o lazer <span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+        <section class="experience-scene experience-plan" id="experience-plan" aria-label="Planta interativa" hidden>
+          <div class="experience-plan-top">
+            <div><p class="eyebrow">Planta ilustrada · Econ</p><h3 id="experience-plan-title"></h3></div>
+            <label>Tipologia <select id="experience-type">
+              <option value="a">A · 42,17 m²</option><option value="b">B · 37,38 m²</option><option value="c">C · 37,30 m²</option>
+            </select></label>
+          </div>
+          <div class="experience-art">
+            <div class="experience-plan-frame" id="experience-plan-frame">
+              <img id="experience-plan-image" alt="">
+            </div>
+          </div>
+          <div class="experience-room-tools">
+            <label for="experience-rooms">Ambientes</label>
+            <select id="experience-rooms"><option value="">Escolha um ambiente</option></select>
+          </div>
+          <aside class="experience-preview" id="experience-preview" aria-live="polite" hidden>
+            <div class="experience-crop" aria-hidden="true"><img id="experience-crop-image" alt=""></div>
+            <div class="experience-preview-copy">
+              <p class="eyebrow">Recorte da planta</p>
+              <h4 id="experience-room-preview"></h4>
+              <button type="button" id="experience-detail" class="text-button">Abrir ambiente <span aria-hidden="true">↗</span></button>
+            </div>
+            <button type="button" id="experience-preview-close" class="experience-icon" aria-label="Fechar prévia">×</button>
+          </aside>
+        </section>
+        <section class="experience-scene experience-picture" id="experience-leisure" aria-labelledby="experience-leisure-title" hidden>
+          <img class="experience-backdrop" id="experience-leisure-backdrop" alt="">
+          <img class="experience-picture-img" id="experience-leisure-image" alt="">
+          <div class="experience-picture-info">
+            <div aria-live="polite"><p class="eyebrow">Perspectiva ilustrada · Econ</p><h3 id="experience-leisure-title"></h3></div>
+            <div class="experience-picture-controls">
+              <button type="button" class="experience-icon" id="experience-leisure-prev" aria-label="Lazer anterior">←</button>
+              <select id="experience-leisure-picker" aria-label="Ambiente de lazer"></select>
+              <button type="button" class="experience-icon" id="experience-leisure-next" aria-label="Próximo lazer">→</button>
+            </div>
+          </div>
+        </section>
+        <section class="experience-scene experience-picture" id="experience-location" aria-labelledby="experience-location-title" hidden>
+          <img class="experience-picture-img" id="experience-location-image" alt="Vista aérea com pontos de referência da Barra Funda destacados pela Econ">
+          <div class="experience-picture-info">
+            <div><p class="eyebrow">Barra Funda · São Paulo</p><h3 id="experience-location-title">Rua do Bosque, 776</h3></div>
+            <a class="button primary" id="experience-route" target="_blank" rel="noopener noreferrer">Traçar rota ↗</a>
+          </div>
+        </section>
+        <section class="experience-scene experience-room" id="experience-room" aria-labelledby="experience-room-title" hidden>
+          <div class="experience-room-visual"><img id="experience-detail-image" alt=""></div>
+          <div class="experience-room-description" aria-live="polite">
+            <p class="eyebrow" id="experience-room-ref"></p>
+            <h3 id="experience-room-title"></h3><p id="experience-room-text"></p>
+            <div class="experience-room-actions">
+              <button type="button" class="experience-icon" id="experience-room-prev" aria-label="Cômodo anterior">←</button>
+              <button type="button" class="text-button" id="experience-back-plan">Voltar à planta</button>
+              <button type="button" class="experience-icon" id="experience-room-next" aria-label="Próximo cômodo">→</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="experience-footer">
+        <span id="experience-status" aria-live="polite"></span>
+        <a href="#contato" id="experience-contact">Falar sobre o BEST <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head"><h2 id="viewer-title"></h2><button id="close-viewer" type="button" aria-label="Fechar imagem" autofocus>×</button></div>
+    <div class="viewer-scroller" tabindex="0" aria-label="Imagem ampliada"><img id="viewer-image" alt=""></div>
+  </dialog>
+</body>
+</html>
