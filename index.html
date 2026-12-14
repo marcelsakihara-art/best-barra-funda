@@ -132,7 +132,8 @@
         <h2 id="experience-title">BEST<span>.</span> <small>Barra Funda</small></h2>
         <nav class="experience-tabs" aria-label="Cenas do tour">
           <button type="button" data-scene="fachada" aria-pressed="true">Fachada</button>
-          <button type="button" data-scene="planta" aria-pressed="false">Plantas</button>
+          <button type="button" data-scene="modelo" aria-pressed="false">3D</button>
+          <button type="button" data-scene="planta" aria-pressed="false">Plantas 2D</button>
           <button type="button" data-scene="lazer" aria-pressed="false">Lazer</button>
           <button type="button" data-scene="bairro" aria-pressed="false">Bairro</button>
         </nav>
@@ -146,9 +147,33 @@
             <p class="eyebrow">Tour interativo · Econ</p>
             <h3 id="experience-intro">BEST Barra Funda</h3>
             <p>2 dormitórios com terraço na Rua do Bosque.</p>
-            <button class="button primary" type="button" id="experience-enter">Entrar no apartamento <span aria-hidden="true">→</span></button>
+            <button class="button primary" type="button" id="experience-enter">Entrar em 3D <span aria-hidden="true">→</span></button>
             <button class="text-button" type="button" id="experience-pool">Ir para o lazer <span aria-hidden="true">↗</span></button>
           </div>
+        </section>
+        <section class="experience-scene model-scene" id="experience-model" aria-labelledby="model-title" hidden>
+          <div class="model-top">
+            <div><p class="eyebrow">Maquete ilustrativa baseada na planta da Econ</p><h3 id="model-title"></h3></div>
+            <label>Tipologia <select id="model-type">
+              <option value="a">A · 42,17 m²</option><option value="b">B · 37,38 m²</option><option value="c">C · 37,30 m²</option>
+            </select></label>
+          </div>
+          <div id="model-viewport" class="model-viewport" aria-label="Maquete 3D interativa">
+            <div id="model-orbit" class="model-orbit">
+              <div id="model-world" class="model-world"></div>
+            </div>
+          </div>
+          <div class="model-tools">
+            <label for="model-rooms">Ambiente</label><select id="model-rooms"></select>
+            <div class="model-controls" role="group" aria-label="Câmera">
+              <button type="button" class="experience-icon" id="model-prev" aria-label="Ambiente anterior">←</button>
+              <button type="button" class="experience-icon" id="model-left" aria-label="Girar maquete à esquerda">↶</button>
+              <button type="button" class="experience-icon" id="model-home" aria-label="Voltar à visão geral">⌂</button>
+              <button type="button" class="experience-icon" id="model-right" aria-label="Girar maquete à direita">↷</button>
+              <button type="button" class="experience-icon" id="model-next" aria-label="Próximo ambiente">→</button>
+            </div>
+          </div>
+          <p id="model-description" class="model-description" aria-live="polite"></p>
         </section>
         <section class="experience-scene experience-plan" id="experience-plan" aria-label="Planta interativa" hidden>
           <div class="experience-plan-top">

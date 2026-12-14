@@ -10,6 +10,7 @@ const experiencePreview = id('experience-preview');
 const experienceLeisurePicker = id('experience-leisure-picker');
 const experienceSections = {
   fachada: id('experience-facade'),
+  modelo: id('experience-model'),
   planta: id('experience-plan'),
   lazer: id('experience-leisure'),
   bairro: id('experience-location'),
@@ -38,11 +39,15 @@ function showScene(scene) {
     button.setAttribute('aria-pressed', String(button.dataset.scene === active));
   });
   const labels = {
-    fachada: 'Fachada ilustrada', planta: 'Toque em um ponto da planta',
+    fachada: 'Fachada ilustrada', modelo: 'Maquete 3D ilustrativa', planta: 'Toque em um ponto da planta',
     lazer: 'Galeria de lazer', bairro: 'Localização', ambiente: 'Detalhe da planta'
   };
   id('experience-status').textContent = labels[scene];
   experienceBody.scrollTop = 0;
+  if (scene === 'modelo') {
+    if (modelType.value !== experiencePlan || !modelWorld.hasChildNodes()) renderModel(experiencePlan);
+    updateCamera();
+  }
   transitionScene(experienceSections[scene]);
 }
 
@@ -163,8 +168,8 @@ experience.addEventListener('cancel', (event) => {
 });
 window.addEventListener('hashchange', followExperienceHash);
 id('experience-enter').addEventListener('click', () => {
-  showScene('planta');
-  experiencePicker.focus({preventScroll: true});
+  showScene('modelo');
+  modelType.focus({preventScroll: true});
 });
 id('experience-pool').addEventListener('click', () => {
   renderExperienceLeisure(0);
@@ -204,4 +209,128 @@ id('experience-contact').addEventListener('click', () => {
   experience.close();
   document.querySelector('#contato').scrollIntoView();
 });
+
+// Wall traces use the coordinate system of each illustrated floor plan.
+// Wall height is schematic so rooms remain visible during the camera move.
+const models = {
+  a: { aspect: 1100 / 1194, walls: [
+    [3,4,97,4],[97,4,97,96],[97,96,38,96],[38,96,38,87],[38,87,2,87],[2,87,3,4],
+    [37,4,37,24],[37,30,37,50],[37,58,37,87],[3,39,37,39],
+    [37,25,46,25],[52,25,67,25],[67,25,67,4],[72,53,72,81],[72,81,63,81]
+  ] },
+  b: { aspect: 1100 / 1317, walls: [
+    [2,2,98,2],[98,2,98,94],[98,94,62,94],[62,94,62,98],[62,98,25,98],
+    [25,98,25,73],[25,73,2,73],[2,73,2,2],[33,2,33,26],[33,26,44,26],
+    [51,26,64,26],[64,26,64,2],[63,26,62,35],[62,42,98,42],
+    [62,42,62,52],[62,58,62,85],[2,48,27,48],[27,48,27,73],[28,86,34,86],[55,86,60,86]
+  ] },
+  c: { aspect: 780 / 1500, walls: [
+    [5,1,94,1],[94,1,94,84],[94,84,76,84],[76,84,76,99],[76,99,24,99],
+    [24,99,24,54],[24,54,5,54],[5,54,5,1],[39,1,39,28],[39,37,39,53],
+    [24,53,39,53],[39,29,47,29],[53,29,62,29],[62,29,62,1],
+    [49,48,49,98],[49,48,44,48],[76,55,76,83],[76,55,94,55],[71,83,76,83]
+  ] }
+};
+const modelViewport = id('model-viewport');
+const modelOrbit = id('model-orbit');
+const modelWorld = id('model-world');
+const modelType = id('model-type');
+const modelRooms = id('model-rooms');
+const modelWidth = 520;
+let modelRoom = null;
+let modelYaw = -20;
+let modelDrag = null;
+
+function renderModel(key) {
+  modelType.value = key;
+  const model = models[key];
+  const height = modelWidth * model.aspect;
+  modelWorld.style.width = `${modelWidth}px`;
+  modelWorld.style.height = `${height}px`;
+  id('model-title').textContent = `Tipo ${key.toUpperCase()} · ${plans[key].area} m²`;
+  const floor = document.createElement('img');
+  floor.className = 'model-floor';
+  floor.src = `assets/planta-${key}.webp`;
+  floor.alt = '';
+  const walls = model.walls.map(([x1, y1, x2, y2]) => {
+    const wall = document.createElement('div');
+    const dx = (x2 - x1) * modelWidth / 100;
+    const dy = (y2 - y1) * height / 100;
+    wall.className = 'model-wall';
+    wall.style.left = `${x1}%`;
+    wall.style.top = `${y1}%`;
+    wall.style.width = `${Math.hypot(dx, dy)}px`;
+    wall.style.transform = `rotateZ(${Math.atan2(dy, dx)}rad) rotateX(90deg)`;
+    return wall;
+  });
+  const points = plans[key].pins.map(([x, y], index) => {
+    const button = document.createElement('button');
+    button.className = 'model-point';
+    button.type = 'button';
+    button.style.left = `${x}%`;
+    button.style.top = `${y}%`;
+    button.textContent = index + 1;
+    button.setAttribute('aria-label', rooms[index][0]);
+    button.addEventListener('click', () => focusModelRoom(index));
+    return button;
+  });
+  modelWorld.replaceChildren(floor, ...walls, ...points);
+  focusModelRoom(null);
+}
+
+function updateCamera() {
+  if (experienceScene !== 'modelo') return;
+  const plan = plans[modelType.value];
+  const height = modelWidth * models[modelType.value].aspect;
+  const [x, y] = modelRoom === null ? [50, 50] : plan.pins[modelRoom];
+  const fit = Math.min(modelViewport.clientWidth / 740, modelViewport.clientHeight / 450, 1.5);
+  const zoom = fit * (modelRoom === null ? 1 : 1.47);
+  modelOrbit.style.transform = `scale(${zoom}) rotateX(56deg) rotateZ(${modelYaw}deg) translate3d(${(50 - x) * modelWidth / 100}px, ${(50 - y) * height / 100}px, 0)`;
+}
+
+function focusModelRoom(index) {
+  modelRoom = index;
+  modelRooms.value = index === null ? '' : String(index);
+  id('model-description').textContent = index === null
+    ? 'Arraste para girar e toque em um ponto para aproximar a câmera.'
+    : `${rooms[index][0]} · ${rooms[index][1]}`;
+  modelWorld.querySelectorAll('button').forEach((button, point) => {
+    button.setAttribute('aria-pressed', String(index === point));
+  });
+  updateCamera();
+}
+
+function stepModelRoom(direction) {
+  const current = modelRoom ?? (direction > 0 ? -1 : 0);
+  focusModelRoom((current + direction + rooms.length) % rooms.length);
+}
+
+modelType.addEventListener('change', () => {
+  setPlan(modelType.value);
+  renderExperiencePlan(modelType.value);
+  renderModel(modelType.value);
+});
+modelRooms.replaceChildren(new Option('Visão geral', ''), ...rooms.map(([label], index) => new Option(label, index)));
+modelRooms.addEventListener('change', () => focusModelRoom(modelRooms.value === '' ? null : Number(modelRooms.value)));
+id('model-prev').addEventListener('click', () => stepModelRoom(-1));
+id('model-next').addEventListener('click', () => stepModelRoom(1));
+id('model-left').addEventListener('click', () => { modelYaw -= 35; updateCamera(); });
+id('model-right').addEventListener('click', () => { modelYaw += 35; updateCamera(); });
+id('model-home').addEventListener('click', () => { modelYaw = -20; focusModelRoom(null); });
+modelViewport.addEventListener('pointerdown', (event) => {
+  if (event.target.closest('button') || !event.isPrimary || event.button !== 0) return;
+  modelDrag = { x: event.clientX, yaw: modelYaw, pointer: event.pointerId };
+  modelViewport.setPointerCapture(event.pointerId);
+  modelOrbit.classList.add('dragging');
+});
+modelViewport.addEventListener('pointermove', (event) => {
+  if (modelDrag?.pointer !== event.pointerId) return;
+  modelYaw = modelDrag.yaw + (event.clientX - modelDrag.x) * .62;
+  updateCamera();
+});
+modelViewport.addEventListener('lostpointercapture', () => {
+  modelDrag = null;
+  modelOrbit.classList.remove('dragging');
+});
+new ResizeObserver(updateCamera).observe(modelViewport);
 followExperienceHash();

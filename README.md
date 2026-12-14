@@ -6,7 +6,7 @@ Site estático em HTML, CSS e JavaScript. Todas as imagens do tour estão na pas
 
 Extraia o ZIP mantendo a estrutura e abra `index.html` no navegador. Clique em **Iniciar tour** para abrir o modo imersivo. Após a publicação, o mesmo modo pode ser aberto diretamente acrescentando `#tour` ao endereço do site.
 
-1. Na fachada, escolha **Entrar no apartamento**.
+1. Na fachada, escolha **Entrar em 3D**. A maquete ilustrativa é aberta e tem paredes esquemáticas sobre o desenho da Econ. Gire arrastando ou com as setas curvas. Escolha um ambiente para mover a câmera sem sair da maquete. **Plantas 2D** mantém os desenhos e recortes originais.
 2. Selecione a planta A, B ou C. Toque em um ponto ou escolha na lista de ambientes para ver a prévia. Abra o ambiente para ampliar o recorte e navegar entre os cômodos com as setas.
 3. Use **Lazer** para explorar 13 perspectivas da Econ e **Bairro** para ver a região e traçar rota. Em **Falar sobre o BEST**, a seleção da planta segue para o atendimento.
 

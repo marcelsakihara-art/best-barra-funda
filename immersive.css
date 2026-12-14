@@ -84,3 +84,25 @@
   .experience-room { grid-template-columns: 1fr; align-content: start; }
   .experience-room-visual { min-height: clamp(190px, 47dvh, 350px); }
 }
+.model-scene { display: grid; grid-template-rows: auto minmax(260px, 1fr) auto auto; gap: 9px; padding: 12px clamp(12px, 4vw, 55px); background: radial-gradient(ellipse at 50% 40%, #574639, #1a1715 75%); }
+.model-top, .model-tools { display: flex; align-items: end; justify-content: space-between; gap: 8px 15px; }
+.model-top label { display: grid; color: #ebd9cd; font-size: .8rem; }
+.model-top h3 { font-size: clamp(23px, 4vw, 42px); }
+.model-viewport { display: grid; place-items: center; min-width: 0; overflow: hidden; position: relative; perspective: 1150px; cursor: grab; touch-action: none; }
+.model-viewport:active { cursor: grabbing; }
+.model-orbit, .model-world { transform-style: preserve-3d; }
+.model-orbit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transition: transform 1.1s cubic-bezier(.24,.74,.22,1); }
+.model-orbit.dragging { transition: none; }
+.model-world { position: absolute; left: 0; top: 0; translate: -50% -50%; }
+.model-floor { width: 100%; height: 100%; user-select: none; pointer-events: none; }
+.model-wall { pointer-events: none; position: absolute; height: 39px; transform-origin: left top; background: linear-gradient(#b5a48c,#e5d4ba); border: 2px solid #877660; border-bottom-width: 5px; }
+.model-point { display: grid; place-items: center; position: absolute; width: 52px; height: 52px; padding: 0; transform: translate3d(-50%,-50%,51px) rotateX(-32deg); border: 3px solid #fff3e4; border-radius: 100%; background: #342319; color: white; font-weight: 800; font-size: 18px; }
+.model-point[aria-pressed=true] { background: #a43e24; }
+.model-tools { justify-content: center; align-items: center; flex-wrap: wrap; }
+.model-controls { display: flex; gap: 4px; }
+.model-description { min-height: 2.8em; text-align: center; color: #edddd1; font-size: .84rem; }
+@media (max-width: 700px) {
+  .experience-tabs { grid-template-columns: repeat(5, 1fr); }
+  .experience-tabs button { font-size: .75rem; padding-inline: 4px; }
+  .model-scene { grid-template-rows: auto minmax(210px, 1fr) auto auto; }
+}
