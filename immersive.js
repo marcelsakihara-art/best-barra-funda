@@ -122,7 +122,8 @@ function showRoom(index) {
 
 function renderExperienceLeisure(index) {
   experienceLeisure = (index + gallery.length) % gallery.length;
-  const [asset, title] = gallery[experienceLeisure];
+  const [asset, title, description] = gallery[experienceLeisure];
+  id('experience-leisure-text').textContent = description || '';
   const src = `assets/${asset}.webp`;
   const image = id('experience-leisure-image');
   image.src = src;
@@ -333,4 +334,33 @@ modelViewport.addEventListener('lostpointercapture', () => {
   modelOrbit.classList.remove('dragging');
 });
 new ResizeObserver(updateCamera).observe(modelViewport);
+function addSwipe(element, onSwipe) {
+  let start = null;
+  element.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse') return;
+    start = { x: event.clientX, y: event.clientY };
+  });
+  element.addEventListener('pointerup', (event) => {
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) onSwipe(dx < 0 ? 1 : -1);
+  });
+  element.addEventListener('pointercancel', () => { start = null; });
+}
+addSwipe(id('experience-leisure-image'), (step) => renderExperienceLeisure(experienceLeisure + step));
+addSwipe(document.querySelector('.experience-room-visual'), (step) => showRoom((experienceRoom + step + rooms.length) % rooms.length));
+
+experience.addEventListener('keydown', (event) => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (event.target.closest('select, input, textarea')) return;
+  const step = event.key === 'ArrowRight' ? 1 : -1;
+  if (experienceScene === 'lazer') renderExperienceLeisure(experienceLeisure + step);
+  else if (experienceScene === 'ambiente') showRoom((experienceRoom + step + rooms.length) % rooms.length);
+  else if (experienceScene === 'modelo') stepModelRoom(step);
+  else return;
+  event.preventDefault();
+});
+
 followExperienceHash();

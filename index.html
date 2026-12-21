@@ -6,12 +6,23 @@
   <meta name="description" content="Explore as plantas, o lazer e a localização do BEST Barra Funda em um tour interativo com imagens do book da Econ.">
   <meta name="theme-color" content="#251d18">
   <title>BEST Barra Funda | Tour interativo</title>
-  <link rel="icon" href="data:,">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="BEST Barra Funda">
+  <meta property="og:title" content="BEST Barra Funda | Tour interativo">
+  <meta property="og:description" content="Plantas de 2 dormitórios com terraço, lazer completo e localização na Rua do Bosque. Faça o tour interativo.">
+  <meta property="og:url" content="https://marcelsakihara-art.github.io/best-barra-funda/">
+  <meta property="og:image" content="https://marcelsakihara-art.github.io/best-barra-funda/assets/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Perspectiva ilustrada das piscinas do BEST Barra Funda">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23251d18'/%3E%3Ctext x='12' y='46' font-family='Arial' font-weight='900' font-size='40' fill='%23f8f3eb'%3EB%3C/text%3E%3Ccircle cx='48' cy='43' r='5' fill='%23f3a681'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="immersive.css?v=3d1">
+  <link rel="stylesheet" href="immersive.css?v=3d3">
   <script defer src="config.js"></script>
-  <script defer src="tour.js"></script>
-  <script defer src="immersive.js?v=3d1"></script>
+  <script defer src="tour.js?v=2"></script>
+  <script defer src="immersive.js?v=3d3"></script>
 </head>
 <body>
   <a class="skip" href="#principal">Ir para o conteúdo</a>
@@ -95,6 +106,7 @@
             </div>
           </div>
         </div>
+        <p class="caption">Também na lista de lazer e serviços da Econ: dog wash, minimercado, lavanderia e delivery.</p>
         <details class="implant">
           <summary>Ver implantação do condomínio</summary>
           <figure><img src="assets/implantacao.webp" alt="Implantação ilustrada do térreo e do pavimento de lazer" loading="lazy" width="1500" height="619"><figcaption>Implantação ilustrada · Econ</figcaption></figure>
@@ -205,7 +217,7 @@
           <img class="experience-backdrop" id="experience-leisure-backdrop" alt="">
           <img class="experience-picture-img" id="experience-leisure-image" alt="">
           <div class="experience-picture-info">
-            <div aria-live="polite"><p class="eyebrow">Perspectiva ilustrada · Econ</p><h3 id="experience-leisure-title"></h3></div>
+            <div aria-live="polite"><p class="eyebrow">Perspectiva ilustrada · Econ</p><h3 id="experience-leisure-title"></h3><p id="experience-leisure-text" class="experience-leisure-text"></p></div>
             <div class="experience-picture-controls">
               <button type="button" class="experience-icon" id="experience-leisure-prev" aria-label="Lazer anterior">←</button>
               <select id="experience-leisure-picker" aria-label="Ambiente de lazer"></select>
