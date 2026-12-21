@@ -21,18 +21,18 @@ const rooms = [
 
 const gallery = [
   ['piscina', 'Piscinas e solário', 'Piscina adulta com deck molhado e piscina infantil.'],
-  ['churrasqueira', 'Churrasqueira'],
-  ['quadra', 'Quadra recreativa'],
-  ['playground', 'Playground'],
-  ['brinquedoteca', 'Brinquedoteca'],
-  ['beauty', 'Beauty Care'],
-  ['fitness', 'Fitness'],
-  ['fitness-externo', 'Fitness externo'],
-  ['festas', 'Salão de festas'],
-  ['gourmet', 'Espaço gourmet'],
-  ['jogos', 'Salão de jogos'],
-  ['pet', 'Pet place'],
-  ['coworking', 'Coworking']
+  ['churrasqueira', 'Churrasqueira', 'Bancada com churrasqueira e banquetas, mesas ao ar livre e pergolado ao fundo.'],
+  ['quadra', 'Quadra recreativa', 'Quadra cercada por alambrado, com cesta de basquete e trave de futebol.'],
+  ['playground', 'Playground', 'Escorregador e gangorras sobre piso emborrachado colorido, ao ar livre.'],
+  ['brinquedoteca', 'Brinquedoteca', 'Sala para as crianças com piscina de bolinhas, cabana e mesinhas.'],
+  ['beauty', 'Beauty Care', 'Espaço com cadeiras de salão e espelhos para cuidar do cabelo sem sair do condomínio.'],
+  ['fitness', 'Fitness', 'Academia com esteiras, bicicleta ergométrica e TV.'],
+  ['fitness-externo', 'Fitness externo', 'Área ao ar livre para treino funcional, com pista, caixotes e cones.'],
+  ['festas', 'Salão de festas', 'Salão com mesas para os convidados e acabamento em madeira clara.'],
+  ['gourmet', 'Espaço gourmet', 'Mesa longa, sofá e mesas de apoio para receber os amigos.'],
+  ['jogos', 'Salão de jogos', 'Mesa de pingue-pongue, pebolim e sofás.'],
+  ['pet', 'Pet place', 'Gramado com túnel, rampa e obstáculos para os cães. O condomínio também tem dog wash.'],
+  ['coworking', 'Coworking', 'Mesas de trabalho, estante e mesa redonda para reuniões rápidas.']
 ];
 
 const id = (name) => document.getElementById(name);

@@ -57,6 +57,7 @@
 .experience-picture-img { height: min(67dvh, 750px); object-fit: contain; align-self: center; }
 .experience-picture-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding: 12px clamp(15px, 4vw, 55px); background: #211a17e8; }
 .experience-picture-info h3, .experience-room-description h3 { font-size: clamp(27px, 5vw, 54px); }
+.experience-leisure-text { margin-top: 4px; max-width: 52ch; color: #e6d6ca; font-size: .92rem; }
 .experience-picture-controls, .experience-room-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .experience-room { display: grid; grid-template-columns: 1.55fr 1fr; align-items: stretch; }
 .experience-room-visual { min-height: 450px; }

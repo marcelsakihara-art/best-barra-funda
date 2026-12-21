@@ -122,7 +122,8 @@ function showRoom(index) {
 
 function renderExperienceLeisure(index) {
   experienceLeisure = (index + gallery.length) % gallery.length;
-  const [asset, title] = gallery[experienceLeisure];
+  const [asset, title, description] = gallery[experienceLeisure];
+  id('experience-leisure-text').textContent = description || '';
   const src = `assets/${asset}.webp`;
   const image = id('experience-leisure-image');
   image.src = src;
